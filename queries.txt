@@ -1,0 +1,22 @@
+--Q1. Find the top 10 best-value products based on the discount percentage.
+--Q2. What are the Products with High MRP but Out of Stock
+--Q3. Calculate Estimated Revenue for each category
+--Q4. Find all products where MRP is greater than 500 and discount is less than 10%.
+--Q5. Identify the top 5 categories offering the highest average discount percentage.
+--Q6. Find the price per gram for products above 100g and sort by best value.
+--Q7. Group the products into categories like Low, Medium, Bulk based on their weight in grams
+--Q8. What is the total Iventory Weight per category
+--Q9. Find the top 10 products with the highest available stock quantity.
+--Q10.Find products where the selling price is less than half of the MRP.
+--Q11.Calculate the total discount amount for each product.
+--Q12.Find the top 5 categories generating the highest estimated revenue.
+--Q13.Rank products within each category based on discount percentage.
+--Q14.Find the top 5 cheapest products per gram.
+--Q15.Identify products with high MRP but very low discount percentage.
+--Q16.Find categories where the average product weight is above 500g.
+--Q17.Calculate the total number of products available in each category.
+--Q18.Find products whose stock quantity is below the category average.
+--Q19.Identify categories with the highest total inventory weight.
+--Q20.Find the percentage contribution of each category to total estimated revenue.
+--Q21. Rank products within each category based on discount percentage
+ 

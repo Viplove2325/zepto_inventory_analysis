@@ -141,9 +141,113 @@ FROM zepto
 GROUP BY category 
 ORDER BY total_weight;
 
- 
 
 
+--Q9. Find the top 10 products with the highest available stock quantity.
+SELECT name, category, mrp
+FROM zepto
+ORDER BY mrp DESC
+LIMIT 10;
+
+
+--Q10.Find products where the selling price is less than half of the MRP.
+SELECT name, category, availableQuantity
+FROM zepto
+WHERE availableQuantity = 0;
+
+
+--Q11.Calculate the total discount amount for each product.
+SELECT category,
+       ROUND(AVG(discountPercent), 2) AS avg_discount
+FROM zepto
+GROUP BY category
+ORDER BY avg_discount DESC;
+
+
+--Q12.Find the top 5 categories generating the highest estimated revenue.
+SELECT category,
+       SUM(discountedSellingPrice * availableQuantity) AS total_inventory_value
+FROM zepto
+GROUP BY category
+ORDER BY total_inventory_value DESC;
+
+
+--Q13.Rank products within each category based on discount percentage.
+SELECT name, category, discountedSellingPrice
+FROM zepto
+WHERE discountedSellingPrice < 100
+ORDER BY discountedSellingPrice;
+
+
+--Q14.Find the top 5 cheapest products per gram.
+SELECT category,
+       COUNT(*) AS total_products
+FROM zepto
+GROUP BY category
+ORDER BY total_products DESC
+LIMIT 1;
+
+
+--Q15.Identify products with high MRP but very low discount percentage.
+SELECT name, category, mrp, discountPercent
+FROM zepto
+WHERE discountPercent > 50
+ORDER BY discountPercent DESC;
+
+
+--Q16.Find categories where the average product weight is above 500g.
+SELECT category,
+       ROUND(AVG(mrp), 2) AS avg_mrp,
+       ROUND(AVG(discountedSellingPrice), 2) AS avg_selling_price
+FROM zepto
+GROUP BY category
+ORDER BY avg_mrp DESC;
+
+
+--Q17.Calculate the total number of products available in each category.
+SELECT name, category, availableQuantity
+FROM zepto
+ORDER BY availableQuantity DESC
+LIMIT 10;
+
+
+
+--Q18.Find products whose stock quantity is below the category average.
+SELECT name,
+       mrp,
+       discountedSellingPrice
+FROM zepto
+WHERE discountedSellingPrice < (mrp / 2);
+
+
+
+--Q19.Identify categories with the highest total inventory weight.
+SELECT name,
+       mrp,
+       discountedSellingPrice,
+       (mrp - discountedSellingPrice) AS discount_amount
+FROM zepto
+ORDER BY discount_amount DESC;
+
+
+--Q20.Find the percentage contribution of each category to total estimated revenue.
+SELECT category,
+       SUM(discountedSellingPrice * availableQuantity) AS estimated_revenue
+FROM zepto
+GROUP BY category
+ORDER BY estimated_revenue DESC
+LIMIT 5;
+
+
+--Q21. Rank products within each category based on discount percentage
+SELECT category,
+       name,
+       discountPercent,
+       RANK() OVER(
+           PARTITION BY category
+           ORDER BY discountPercent DESC
+       ) AS discount_rank
+FROM zepto;
 
 
 
